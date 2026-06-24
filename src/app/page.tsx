@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { RevealFooter } from "@/components/layout/RevealFooter";
 import { ContactModal } from "@/components/layout/ContactModal";
+import { ArcSeam } from "@/components/ui/ArcSeam";
 import { Hero } from "@/components/sections/Hero";
 import { LogoTicker } from "@/components/sections/LogoTicker";
 import { TrustSection } from "@/components/sections/TrustSection";
@@ -28,8 +29,10 @@ export default function Home() {
         <Hero onQuoteClick={openContact} />
         <LogoTicker />
         <TrustSection />
+        <ArcSeam color="#f5f5f5" />
         <WhyPR />
         <AIPowered />
+        <ArcSeam color="#f5f5f5" />
         <DistributionStory />
         <Industries />
         <Testimonials />

@@ -38,7 +38,7 @@ export function AIPowered() {
                   <motion.div
                     whileHover={{ x: 6 }}
                     transition={{ duration: 0.3, ease: EASE_PREMIUM }}
-                    className="group flex gap-4 rounded-2xl border border-[var(--border)] bg-white p-5 shadow-sm transition-colors hover:border-[#D71920]/30"
+                    className="card-elevated group flex gap-4 rounded-2xl border border-[var(--border)] bg-white p-5 transition-colors hover:border-[#D71920]/30"
                   >
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#D71920]/10 text-[#D71920] transition-colors group-hover:bg-[#D71920] group-hover:text-white">
                       <Icon size={20} />

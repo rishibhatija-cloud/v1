@@ -5,6 +5,7 @@ import { Star, TrendingUp } from "lucide-react";
 import { heroContent, heroTrust } from "@/lib/content";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { PremiumButton } from "@/components/motion/PremiumButton";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { DistributionFlow } from "@/components/visuals/DistributionFlow";
 import { EASE_PREMIUM } from "@/lib/motion";
 
@@ -40,7 +41,7 @@ export function Hero({ onQuoteClick }: { onQuoteClick: () => void }) {
           <WordReveal
             text={heroContent.headline}
             as="h1"
-            className="mt-6 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-[#111111] sm:text-5xl lg:text-[4.1rem]"
+            className="mt-6 font-display display-mega font-semibold text-[#111111]"
           />
 
           <motion.p
@@ -110,7 +111,9 @@ export function Hero({ onQuoteClick }: { onQuoteClick: () => void }) {
             Times of India · Live
           </motion.div>
 
-          <DistributionFlow />
+          <TiltCard className="[transform-style:preserve-3d]">
+            <DistributionFlow />
+          </TiltCard>
         </motion.div>
       </div>
     </section>

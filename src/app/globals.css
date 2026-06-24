@@ -274,3 +274,141 @@ body {
     animation: none;
   }
 }
+
+/* ============ Material depth: beveled / glossy buttons ============ */
+/* A tactile, pressed-metal feel — top highlight, color gradient, soft cast
+   shadow. Mirrors the depth on the reference site's CTAs. */
+.btn-bevel-red {
+  background-image: linear-gradient(180deg, #ec2a31 0%, #d71920 45%, #b9151b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 10px 24px -8px rgba(215, 25, 32, 0.55),
+    0 2px 6px rgba(17, 17, 17, 0.12);
+  transition:
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease;
+}
+.btn-bevel-red:hover {
+  filter: saturate(1.06) brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 16px 34px -8px rgba(215, 25, 32, 0.62),
+    0 4px 10px rgba(17, 17, 17, 0.16);
+}
+.btn-bevel-red:active {
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.25),
+    0 4px 10px -4px rgba(215, 25, 32, 0.5);
+}
+
+.btn-bevel-ink {
+  background-image: linear-gradient(180deg, #2a2a2a 0%, #161616 50%, #050505 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 10px 24px -8px rgba(17, 17, 17, 0.5),
+    0 2px 6px rgba(17, 17, 17, 0.14);
+  transition:
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-bevel-ink:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 16px 34px -8px rgba(17, 17, 17, 0.55),
+    0 4px 10px rgba(17, 17, 17, 0.18);
+}
+
+/* Glassy outline — transparent so it works on light AND dark surfaces */
+.btn-bevel-outline {
+  background-color: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 6px 16px -8px rgba(17, 17, 17, 0.18);
+  transition:
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+.btn-bevel-outline:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 12px 26px -8px rgba(215, 25, 32, 0.25);
+}
+
+/* Glossy "light" bevel — for raised neutral CTAs on light surfaces */
+.btn-bevel-light {
+  background-image: linear-gradient(180deg, #ffffff 0%, #f3f3f3 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px -8px rgba(17, 17, 17, 0.22),
+    0 1px 3px rgba(17, 17, 17, 0.08);
+  transition:
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-bevel-light:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 14px 30px -8px rgba(17, 17, 17, 0.28),
+    0 2px 6px rgba(17, 17, 17, 0.1);
+}
+
+/* ============ Material depth: elevated cards ============ */
+/* Soft, layered, multi-stop shadow that reads as a real raised surface
+   instead of a flat 1px-bordered box. */
+.card-elevated {
+  box-shadow:
+    0 1px 1px rgba(17, 17, 17, 0.04),
+    0 4px 8px -2px rgba(17, 17, 17, 0.06),
+    0 16px 32px -12px rgba(17, 17, 17, 0.12);
+  transition:
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-elevated:hover {
+  box-shadow:
+    0 1px 1px rgba(17, 17, 17, 0.04),
+    0 8px 18px -4px rgba(17, 17, 17, 0.08),
+    0 28px 56px -16px rgba(215, 25, 32, 0.18);
+}
+
+/* ============ Curved arc seam between sections ============ */
+/* A wide elliptical dome that lifts the following (tinted) section up into the
+   lighter one above it, crowned by a glowing red hairline — the signature
+   transition that breaks the flat single-tone rhythm. */
+.arc-seam-glow {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(215, 25, 32, 0.55) 35%,
+    rgba(215, 25, 32, 0.7) 50%,
+    rgba(215, 25, 32, 0.55) 65%,
+    transparent
+  );
+  box-shadow: 0 0 18px 2px rgba(215, 25, 32, 0.32);
+}
+
+/* ============ Scroll-scrubbed manifesto text ============ */
+/* Words start as a soft tint and resolve to ink — driven per-word from JS. */
+.scrub-word {
+  color: rgba(17, 17, 17, 0.16);
+  transition: color 0.2s linear;
+}
+.scrub-word[data-lit="true"] {
+  color: var(--text-heading);
+}
+
+/* Big editorial display scale used for committed hero / statement moments */
+.display-mega {
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}

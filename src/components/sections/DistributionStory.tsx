@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform, type MotionValue } from "framer-motion
 import { Compass, Cpu, Send, LineChart, type LucideIcon } from "lucide-react";
 import { distributionStoryContent, distributionSteps } from "@/lib/content";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { ScrollWordReveal } from "@/components/motion/ScrollWordReveal";
 import { PremiumButton } from "@/components/motion/PremiumButton";
 import { stepVisuals } from "@/components/visuals/ProcessVisual";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -188,9 +189,13 @@ export function DistributionStory() {
           <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#D71920]">
             How It Works
           </span>
-          <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-[#111111] sm:text-4xl lg:text-5xl">
-            {distributionStoryContent.title}
-          </h2>
+        </ScrollReveal>
+        <ScrollWordReveal
+          text={distributionStoryContent.title}
+          as="h2"
+          className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+        />
+        <ScrollReveal delay={0.1}>
           <p className="mt-5 text-base leading-relaxed text-[#444444] sm:text-lg">
             {distributionStoryContent.subtitle}
           </p>

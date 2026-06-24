@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Trophy, Search, Target, Zap, ArrowUpRight, type LucideIcon } from "lucide-react";
 import { whyPRContent, whyPRCards } from "@/lib/content";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { ScrollWordReveal } from "@/components/motion/ScrollWordReveal";
 import { EASE_PREMIUM } from "@/lib/motion";
 
 const iconMap: Record<string, LucideIcon> = {
@@ -23,18 +24,22 @@ function cardPlacement(index: number, featured: boolean) {
 
 export function WhyPR() {
   return (
-    <section id="services" className="relative overflow-hidden bg-[var(--surface-muted)]/60 px-4 py-20 sm:px-6 md:py-28 lg:px-10">
+    <section id="services" className="relative overflow-hidden bg-[#f5f5f5] px-4 py-20 sm:px-6 md:py-28 lg:px-10">
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-50" />
       <div className="relative mx-auto max-w-[1400px]">
         <div className="mb-14 grid items-end gap-6 md:grid-cols-[1fr_auto]">
-          <ScrollReveal>
-            <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#D71920]">
-              Why It Matters
-            </span>
-            <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-[#111111] sm:text-4xl lg:text-5xl">
-              {whyPRContent.title}
-            </h2>
-          </ScrollReveal>
+          <div>
+            <ScrollReveal>
+              <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#D71920]">
+                Why It Matters
+              </span>
+            </ScrollReveal>
+            <ScrollWordReveal
+              text={whyPRContent.title}
+              as="h2"
+              className="max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+            />
+          </div>
           <ScrollReveal delay={0.1}>
             <p className="max-w-sm text-base leading-relaxed text-[#444444]">
               Earned media compounds — every credible placement builds authority, links, and trust that paid ads simply can&apos;t buy.
@@ -59,7 +64,7 @@ export function WhyPR() {
                   className={`group relative flex h-full flex-col overflow-hidden rounded-2xl p-7 ${
                     featured
                       ? "bg-gradient-to-br from-[#D71920] via-[#c4171e] to-[#9e1218] text-white shadow-[0_24px_60px_rgba(215,25,32,0.28)] ring-1 ring-white/15"
-                      : "border border-[var(--border)] bg-white shadow-sm transition-colors hover:border-[#D71920]/35"
+                      : "card-elevated border border-[var(--border)] bg-white transition-colors hover:border-[#D71920]/35"
                   }`}
                 >
                   {featured && (

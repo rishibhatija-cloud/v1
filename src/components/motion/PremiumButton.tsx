@@ -18,13 +18,13 @@ export function PremiumButton({
   className?: string;
 }) {
   const base =
-    "group inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold uppercase tracking-wide transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D71920] focus-visible:ring-offset-2";
+    "group inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D71920] focus-visible:ring-offset-2";
 
   const variants = {
-    primary: "bg-[#D71920] text-white hover:bg-[#b9151b]",
-    secondary: "bg-[#111111] text-white hover:bg-[#333333]",
+    primary: "btn-bevel-red text-white",
+    secondary: "btn-bevel-ink text-white",
     outline:
-      "border border-[#111111]/20 bg-transparent text-[#111111] hover:border-[#D71920] hover:text-[#D71920]",
+      "btn-bevel-outline border border-[#111111]/15 text-[#111111] hover:border-[#D71920] hover:text-[#D71920]",
   };
 
   const classes = `${base} ${variants[variant]} ${className}`;
