@@ -65,14 +65,33 @@ Our AI-enabled PR process enhances distribution efficiency and acceptance rates.
 
 Result: Better targeting, quicker publishing, and consistent outcomes.
 
-**5\. HOMEPAGE - INDUSTRIES WE WORK WITH**
+**5\. HOMEPAGE - VIDEO SPOTLIGHT**
+
+_ℹ️ Design Note: Single featured 16:9 video embed with dark frame. Headline and supporting copy on one side, video player on the other (stacked on mobile). Red CTA below._
+
+**Your Brand Story, Brought to Life**
+
+From press coverage to podcast features and digital media — see how NewsReach helps brands earn credible visibility across India's leading platforms.
+
+**\[ VIDEO EMBED \]**
+
+Crafting Bharat: A Startup Guide — NewsReach's flagship podcast series featuring founders and industry leaders shaping India's startup ecosystem.
+
+https://www.youtube.com/watch?v=Qi75GW-UnTM
+
+| **📰 Editorial Placements**<br><br>Guaranteed coverage across 300+ trusted publications. | **🎬 Video & Podcast Production**<br><br>Studio shoots, editing, and distribution on top digital platforms. | **📈 Measurable Reach**<br><br>Transparent reporting on views, placements, and brand visibility. |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+
+**\[ CTA BUTTON \] GET FREE QUOTE**
+
+**6\. HOMEPAGE - INDUSTRIES WE WORK WITH**
 
 _ℹ️ Design Note: 5 horizontal cards or icon grid. Each has icon + title + brief description._
 
 | **🚀 Startups & Technology**<br><br>SaaS, AI, FinTech, Web3 | **👗 Consumer & Lifestyle**<br><br>D2C, Fashion, Hospitality, Retail | **🏭 Corporate & Enterprise**<br><br>Mfg., Logistics, Real Estate | **🎓 Education & Healthcare**<br><br>EdTech, Clinics, Wellness | **🌐 Government & Social Impact**<br><br>NGOs, Policy, Public Sector |
 | ----------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------- |
 
-**6\. HOMEPAGE - TESTIMONIALS**
+**7\. HOMEPAGE - TESTIMONIALS**
 
 _ℹ️ Design Note: Quote cards with large quotation marks. Name and title below. Pull from existing site data._
 
@@ -84,7 +103,7 @@ _"Our brand gained measurable exposure across relevant platforms with quick turn
 
 **- Marketing Lead, Corporate Brand**
 
-**7\. HOMEPAGE - COMMON FAQs**
+**8\. HOMEPAGE - COMMON FAQs**
 
 _ℹ️ Design Note: Accordion-style FAQ section. These appear on every sub-page too._
 

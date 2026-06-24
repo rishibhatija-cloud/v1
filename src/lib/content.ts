@@ -175,6 +175,38 @@ export const distributionSteps = [
   },
 ];
 
+export const videoContent = {
+  eyebrow: "Video Spotlight",
+  title: "Your Brand Story, Brought to Life",
+  subtitle:
+    "From press coverage to podcast features and digital media — see how NewsReach helps brands earn credible visibility across India's leading platforms.",
+  videoTitle:
+    "Crafting Bharat: A Startup Guide — NewsReach's flagship podcast series",
+  youtubeId: "Qi75GW-UnTM",
+  cta: "Get Free Quote",
+};
+
+export const videoHighlights = [
+  {
+    icon: "newspaper" as const,
+    title: "Editorial Placements",
+    description:
+      "Guaranteed coverage across 300+ trusted publications.",
+  },
+  {
+    icon: "clapperboard" as const,
+    title: "Video & Podcast Production",
+    description:
+      "Studio shoots, editing, and distribution on top digital platforms.",
+  },
+  {
+    icon: "trending" as const,
+    title: "Measurable Reach",
+    description:
+      "Transparent reporting on views, placements, and brand visibility.",
+  },
+];
+
 export const industries = [
   {
     icon: "rocket" as const,

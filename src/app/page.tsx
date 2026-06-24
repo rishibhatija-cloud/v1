@@ -10,6 +10,7 @@ import { LogoTicker } from "@/components/sections/LogoTicker";
 import { TrustSection } from "@/components/sections/TrustSection";
 import { WhyPR } from "@/components/sections/WhyPR";
 import { AIPowered } from "@/components/sections/AIPowered";
+import { VideoSection } from "@/components/sections/VideoSection";
 import { DistributionStory } from "@/components/sections/DistributionStory";
 import { Industries } from "@/components/sections/Industries";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -30,6 +31,7 @@ export default function Home() {
         <TrustSection />
         <WhyPR />
         <AIPowered />
+        <VideoSection onQuoteClick={openContact} />
         <DistributionStory />
         <Industries />
         <Testimonials />
