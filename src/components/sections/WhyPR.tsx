@@ -14,20 +14,13 @@ const iconMap: Record<string, LucideIcon> = {
   zap: Zap,
 };
 
-function cardPlacement(index: number, featured: boolean) {
-  if (!featured) return "";
-  if (index === 1) return "lg:col-start-2 lg:row-start-1";
-  if (index === 2) return "lg:col-start-3 lg:row-start-1";
-  if (index === 3) return "lg:col-start-2 lg:col-span-2 lg:row-start-2";
-  return "lg:row-span-2";
-}
-
 export function WhyPR() {
   return (
     <section id="services" className="relative overflow-hidden bg-[#f5f5f5] px-4 py-20 sm:px-6 md:py-28 lg:px-10">
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-50" />
       <div className="relative mx-auto max-w-[1400px]">
-        <div className="mb-14 grid items-end gap-6 md:grid-cols-[1fr_auto]">
+        {/* Header */}
+        <div className="mb-16 grid items-end gap-6 md:grid-cols-[1fr_auto] md:mb-24">
           <div>
             <ScrollReveal>
               <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#D71920]">
@@ -37,7 +30,7 @@ export function WhyPR() {
             <ScrollWordReveal
               text={whyPRContent.title}
               as="h2"
-              className="max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="max-w-3xl font-display text-3xl font-semibold leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl"
             />
           </div>
           <ScrollReveal delay={0.1}>
@@ -47,90 +40,56 @@ export function WhyPR() {
           </ScrollReveal>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 lg:items-stretch">
+        {/* Large editorial rows — one benefit per full-width row */}
+        <div className="flex flex-col">
           {whyPRCards.map((card, i) => {
             const Icon = iconMap[card.icon];
             const featured = i === 0;
 
             return (
-              <ScrollReveal
-                key={card.title}
-                delay={i * 0.08}
-                className={`h-full ${cardPlacement(i, featured)}`}
-              >
+              <ScrollReveal key={card.title} delay={i * 0.06}>
                 <motion.div
-                  whileHover={{ y: featured ? -4 : -6 }}
-                  transition={{ duration: 0.3, ease: EASE_PREMIUM }}
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-2xl p-7 ${
-                    featured
-                      ? "bg-gradient-to-br from-[#D71920] via-[#c4171e] to-[#9e1218] text-white shadow-[0_24px_60px_rgba(215,25,32,0.28)] ring-1 ring-white/15"
-                      : "card-elevated border border-[var(--border)] bg-white transition-colors hover:border-[#D71920]/35"
+                  whileHover="hover"
+                  className={`group relative grid items-center gap-6 border-t border-[#111111]/10 py-10 sm:grid-cols-[auto_1fr_auto] sm:gap-10 sm:py-12 ${
+                    i === whyPRCards.length - 1 ? "border-b" : ""
                   }`}
                 >
-                  {featured && (
-                    <>
-                      <div
-                        className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40"
-                        style={{
-                          background:
-                            "radial-gradient(circle, rgba(255,255,255,0.45), transparent 70%)",
-                        }}
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.12)_0%,transparent_45%)]" />
-                    </>
-                  )}
-
-                  <div className="relative flex items-start justify-between gap-3">
-                    <div
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
+                  {/* Big index + icon */}
+                  <div className="flex items-center gap-6">
+                    <span className="font-display text-2xl font-semibold tabular-nums text-[#111111]/20 transition-colors group-hover:text-[#D71920] sm:text-3xl">
+                      0{i + 1}
+                    </span>
+                    <motion.span
+                      variants={{ hover: { scale: 1.08, rotate: -4 } }}
+                      transition={{ duration: 0.35, ease: EASE_PREMIUM }}
+                      className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl sm:h-16 sm:w-16 ${
                         featured
-                          ? "bg-white/15 text-white ring-1 ring-white/20"
+                          ? "bg-[#D71920] text-white shadow-[0_14px_30px_-8px_rgba(215,25,32,0.55)]"
                           : "bg-[#111111] text-white transition-colors group-hover:bg-[#D71920]"
                       }`}
                     >
-                      <Icon size={22} />
-                    </div>
-                    {featured ? (
-                      <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/90 ring-1 ring-white/20">
-                        Primary benefit
-                      </span>
-                    ) : (
-                      <span className="font-display text-sm font-semibold text-[#111111]/15">
-                        0{i + 1}
-                      </span>
-                    )}
+                      <Icon size={26} />
+                    </motion.span>
                   </div>
 
-                  <h3
-                    className={`relative mt-6 font-display text-xl font-semibold sm:text-2xl ${
-                      featured ? "text-white" : "text-[#111111]"
-                    }`}
-                  >
-                    {card.title}
-                  </h3>
-                  <p
-                    className={`relative mt-3 flex-1 text-sm leading-relaxed ${
-                      featured ? "text-white/88" : "text-[#444444]"
-                    }`}
-                  >
-                    {card.description}
-                  </p>
-
-                  <div className="relative mt-6 flex items-center justify-between">
-                    {featured ? (
-                      <span className="font-display text-sm font-semibold text-white/45">
-                        01
-                      </span>
-                    ) : (
-                      <span className="sr-only">Step 0{i + 1}</span>
-                    )}
-                    <ArrowUpRight
-                      size={18}
-                      className={`transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 ${
-                        featured ? "text-white/75" : "text-[#D71920]"
-                      }`}
-                    />
+                  {/* Title + description, large scale */}
+                  <div className="max-w-3xl">
+                    <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight text-[#111111] sm:text-3xl lg:text-[2.5rem]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-3 max-w-xl text-base leading-relaxed text-[#444444] sm:text-lg">
+                      {card.description}
+                    </p>
                   </div>
+
+                  {/* Trailing arrow that slides on hover */}
+                  <motion.span
+                    variants={{ hover: { x: 6, y: -6 } }}
+                    transition={{ duration: 0.35, ease: EASE_PREMIUM }}
+                    className="hidden h-12 w-12 items-center justify-center rounded-full border border-[#111111]/15 text-[#D71920] transition-colors group-hover:border-[#D71920] group-hover:bg-[#D71920] group-hover:text-white sm:flex"
+                  >
+                    <ArrowUpRight size={22} />
+                  </motion.span>
                 </motion.div>
               </ScrollReveal>
             );
